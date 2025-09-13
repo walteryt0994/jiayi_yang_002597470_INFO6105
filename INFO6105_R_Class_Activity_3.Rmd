@@ -1,0 +1,173 @@
+---
+title: "INFO6105 R Class Activity 3"
+author: "Hong Pan, PhD"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+# INFO6105 R Class Activity 3
+
+# Quantitative Data Visualization Essentials
+
+## File Setup:
+
+Save as *INFO6105_R_Class_Activity_3_LASTNAME_FIRSTNAME.Rmd*
+
+(Note: For this request, we are creating an `.Rmd` file)
+
+## Setup in R
+
+To begin, we set up our R environment by loading necessary packages and the dataset. We will be using `mosaic`, `tidyverse`, and `ggplot2` for our functions and data visualization. If `mosaic` hasn't been installed previously, you can install it via the "Packages" tab in RStudio. Remember that while a package only needs to be installed once, it must be loaded each time you wish to use it.
+
+```{r setup, message=FALSE, warning=FALSE}
+
+library(mosaic)
+library(tidyverse)
+library(ggplot2)
+```
+
+#### Load our data
+
+```{r}
+data(Marriage)
+```
+
+# Part 1: Three Ways to Show Quantitative Data
+
+Quantitative variables often take on many values, and graphs can help make the distribution clearer by grouping nearby values. Displaying quantitative data with graphs is a key aspect of data analysis. We can identify the individuals and variables and classify variables as categorical or quantitative. A quantitative variable takes numerical values for which it makes sense to find an average. The distribution tells us what values a variable takes and how often it takes those values.
+
+## 1.2 Stemplot - Classic and Clean
+
+A stemplot, also known as a stem-and-leaf plot, is a simple graphical display for small data sets that provides a quick picture of the distribution while including actual numerical values. To create a stemplot, separate each observation into a stem (all but the final digit) and a leaf (the final digit). Then, write all possible stems in a vertical column, draw a vertical line, and write each leaf in the row to the right of its stem. The leaves should be arranged in increasing order, and a key should be provided to explain what the stems and leaves represent. Stemplots can also be split to get a better picture when data values are bunched up, or used back-to-back to compare two distributions.
+
+```{r}
+stem(Marriage$age)
+```
+
+#### Quick Check: Choose the correct shape:
+
+Symmetric
+
+Right-skewed
+
+Left-skewed
+
+#### Quick Analysis: What age range do you see most frequently?
+
+**Answer:**
+
+## 1.3 Histogram - The Go-To Visualization
+
+A histogram is the most common graph for the distribution of one quantitative variable. To make a histogram, you divide the range of data into classes of equal width, find the count or percent of individuals in each class, and then label and scale the axes to draw the histogram. The height of each bar equals its frequency, and adjacent bars should touch unless a class contains no individuals. When comparing distributions with different numbers of observations, it's important to use percents instead of counts on the vertical axis. Histograms are for quantitative data, whereas bar graphs are for categorical data.
+
+```{r}
+histogram(~age, data = Marriage,
+          main = "Age Distribution",
+          xlab = "Age (years)",
+          breaks = 8,
+          col = "lightblue")
+```
+
+# Part 2: SOCS Framework Application
+
+When examining the distribution of a quantitative variable in any graph, we should look for the overall pattern and striking departures from it, describing the overall pattern by its Shape, Outliers, Center, and Spread (SOCS).
+
+### Get the numbers first
+
+```{r}
+favstats(~age, data = Marriage)
+```
+
+### Complete Your SOCS Analysis:
+
+**S - Shape:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (symmetric, skewed right, skewed left, bimodal?)
+
+When describing a distribution's shape, focus on main features like rough symmetry or clear skewness. A distribution is roughly symmetric if both sides are approximate mirror images. It's skewed to the left if the left side is longer, and skewed to the right if the right side is longer. Some distributions may also have multiple modes or clusters.
+
+**O - Outliers:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (any unusual values?)
+
+Outliers are individual values that fall outside the overall pattern of the distribution. Always look for and try to explain them.
+
+**C - Center:**
+
+• Median = \_\_\_\_\_\_\_ years
+
+• Mean = \_\_\_\_\_\_\_ years
+
+**S - Spread:**
+
+• Range = \_\_\_\_\_\_\_ years
+
+• IQR = \_\_\_\_\_\_\_ years
+
+• Standard deviation = \_\_\_\_\_\_\_ years
+
+# Part 3: Quick Comparison
+
+Some of the most interesting statistics questions involve comparing two or more groups. When comparing distributions of quantitative data, it's essential to always discuss shape, center, spread, and possible outliers for each group.
+
+### Compare ages by gender:
+
+#### Side-by-side histograms
+
+```{r}
+histogram(~age | person, data = Marriage,
+          main = "Ages by Person Type",
+          breaks = 6)
+```
+
+#### Summary stats by group
+
+```{r}
+favstats(age ~ person, data = Marriage)
+```
+
+### Mini-Analysis:
+
+Who tends to get married at an older age? \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Which group has more variation in age? \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+# Part 4: Your Turn!
+
+Pick one other quantitative variable from the dataset and create ONE visualization:
+
+#### Check available variables
+
+```{r}
+str(Marriage)
+```
+
+#### Your code here:
+
+```{r}
+
+```
+
+#### Your code here:
+
+```{r}
+
+```
+
+**What did you discover?** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+## Key Takeaways Checklist
+
+I can create stemplots and histograms
+
+I understand the SOCS framework
+
+I can compare distributions between groups
+
+I know when to use different visualizations
+
+Discussion Question: If you had to explain the age distribution in this dataset to your family back home, what would you say in one sentence?
+
+**Answer:**
+
+------------------------------------------------------------------------
+
+## End of Quantitative Variables for Week 2
