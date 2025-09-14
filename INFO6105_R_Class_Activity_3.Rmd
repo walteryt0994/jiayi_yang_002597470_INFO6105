@@ -5,11 +5,14 @@ date: "`r Sys.Date()`"
 output:
   pdf_document: default
   html_document: default
+  word_document: default
 ---
 
 # INFO6105 R Class Activity 3
 
 # Quantitative Data Visualization Essentials
+
+## **NAME : JIAYI YANG. NUID : 002597470**
 
 ## File Setup:
 
@@ -50,13 +53,13 @@ stem(Marriage$age)
 
 Symmetric
 
-Right-skewed
+**Right-skewed**
 
 Left-skewed
 
 #### Quick Analysis: What age range do you see most frequently?
 
-**Answer:**
+**Answer: People who are in their 20s.**
 
 ## 1.3 Histogram - The Go-To Visualization
 
@@ -82,27 +85,27 @@ favstats(~age, data = Marriage)
 
 ### Complete Your SOCS Analysis:
 
-**S - Shape:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (symmetric, skewed right, skewed left, bimodal?)
+**S - Shape:** \_\_**skewed right**\_ (symmetric, skewed right, skewed left, bimodal?)
 
 When describing a distribution's shape, focus on main features like rough symmetry or clear skewness. A distribution is roughly symmetric if both sides are approximate mirror images. It's skewed to the left if the left side is longer, and skewed to the right if the right side is longer. Some distributions may also have multiple modes or clusters.
 
-**O - Outliers:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ (any unusual values?)
+**O - Outliers:** \_\_\_\_\_Nope\_\_\_\_ (any unusual values?)
 
 Outliers are individual values that fall outside the overall pattern of the distribution. Always look for and try to explain them.
 
 **C - Center:**
 
-• Median = \_\_\_\_\_\_\_ years
+• Median = \_\_31.90\_ years
 
-• Mean = \_\_\_\_\_\_\_ years
+• Mean = \_34.51\_ years
 
 **S - Spread:**
 
-• Range = \_\_\_\_\_\_\_ years
+• Range = \_57.97\_ years
 
-• IQR = \_\_\_\_\_\_\_ years
+• IQR = \_21.16\_ years
 
-• Standard deviation = \_\_\_\_\_\_\_ years
+• Standard deviation = \_14.40\_ years
 
 # Part 3: Quick Comparison
 
@@ -126,9 +129,9 @@ favstats(age ~ person, data = Marriage)
 
 ### Mini-Analysis:
 
-Who tends to get married at an older age? \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+Who tends to get married at an older age? \_\_Groom\_\_\_
 
-Which group has more variation in age? \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+Which group has more variation in age? \_\_Bride\_\_\_
 
 # Part 4: Your Turn!
 
@@ -143,16 +146,25 @@ str(Marriage)
 #### Your code here:
 
 ```{r}
-
+histogram(~delay, data = Marriage,
+          main = "DELAY OF DAYS",
+          xlab = "DELAY (days)",
+          breaks = 8,
+          col = "darkgreen")
 ```
 
 #### Your code here:
 
 ```{r}
+histogram(~age, data = Marriage,
+          main = "AGE OF PEOPLE",
+          xlab = "ages (years)",
+          breaks = 8,
+          col = "yellow")
 
 ```
 
-**What did you discover?** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**What did you discover?** \_Most people hold the ceremony within 5 days after the appdate.
 
 ## Key Takeaways Checklist
 
@@ -166,7 +178,7 @@ I know when to use different visualizations
 
 Discussion Question: If you had to explain the age distribution in this dataset to your family back home, what would you say in one sentence?
 
-**Answer:**
+**Answer:**And most people willing to get married in their 20s, and less people like to marry when they get older.
 
 ------------------------------------------------------------------------
 
